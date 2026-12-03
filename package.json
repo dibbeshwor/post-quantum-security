@@ -1,0 +1,34 @@
+{
+  "name": "pqready",
+  "version": "0.1.0",
+  "description": "Find quantum-vulnerable cryptography in your SaaS, check your endpoints for post-quantum TLS/SSH, and get a step-by-step migration plan.",
+  "type": "module",
+  "bin": {
+    "pqready": "bin/pqready.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "docs": "node scripts/build-playbook.js",
+    "serve": "node bin/pqready.js serve"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-dsa",
+    "tls",
+    "cbom",
+    "security",
+    "scanner"
+  ],
+  "license": "MIT"
+}

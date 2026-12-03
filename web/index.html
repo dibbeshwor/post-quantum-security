@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is my site post-quantum?</title>
+<meta name="description" content="Free check: does your website or API use post-quantum (ML-KEM) encryption? Get a grade and exact fix steps in seconds.">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1b1b1a; --muted: #5f5e5a; --card: #ffffff; --line: #e6e3dc;
+    --accent: #b45309; --good: #2e7d32; --warn: #9e6a00; --bad: #c62828; --code: #f3f1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413; --fg: #ecebe7; --muted: #a3a19b; --card: #1d1d1b; --line: #2e2d2a;
+      --accent: #f59e0b; --good: #66bb6a; --warn: #e0b23a; --bad: #ef5350; --code: #262624;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141413; --fg: #ecebe7; --muted: #a3a19b; --card: #1d1d1b; --line: #2e2d2a;
+    --accent: #f59e0b; --good: #66bb6a; --warn: #e0b23a; --bad: #ef5350; --code: #262624;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 16px 80px; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; }
+  button[disabled] { opacity: .6; cursor: progress; }
+  .card { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .grade { display: flex; align-items: center; gap: 16px; }
+  .letter { flex: none; width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center; font-size: 34px; font-weight: 700; color: #fff; }
+  .g-A { background: var(--good); } .g-B, .g-C { background: var(--warn); } .g-D, .g-F { background: var(--bad); }
+  .grade h2 { margin: 0; font-size: 20px; } .grade p { margin: 2px 0 0; color: var(--muted); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 18px 0 0; font-size: 14px; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  .fix { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .fix h3 { font-size: 15px; margin: 0 0 6px; }
+  .fix p { margin: 0 0 10px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--code); border-radius: 6px; }
+  code { padding: 1px 5px; }
+  pre { padding: 12px; overflow-x: auto; margin: 8px 0 0; }
+  .err { color: var(--bad); }
+  section { margin-top: 48px; }
+  section h2 { font-size: 18px; margin: 0 0 8px; }
+  section p, section li { color: var(--muted); }
+  .pro { border-color: var(--accent); }
+  .pro a { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--accent); }
+  footer { margin-top: 56px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Is your site post-quantum?</h1>
+  <p class="lede">Attackers can record encrypted traffic today and decrypt it once quantum computers arrive. Check whether your website or API already uses hybrid post-quantum key exchange (ML-KEM). It takes about 5 seconds.</p>
+
+  <form id="f" autocomplete="off">
+    <label for="host" class="sr" hidden>Domain</label>
+    <input id="host" name="host" placeholder="yourapp.com" inputmode="url" spellcheck="false" required aria-label="Domain to check">
+    <button id="go" type="submit">Check</button>
+  </form>
+
+  <div id="out" aria-live="polite"></div>
+
+  <section>
+    <h2>What this checks</h2>
+    <ul>
+      <li>Whether your server negotiates <code>X25519MLKEM768</code>, the hybrid key exchange Chrome, Firefox, Safari, Cloudflare and OpenSSL 3.5 now use by default.</li>
+      <li>Whether it prefers that over classical key exchange.</li>
+      <li>TLS 1.3 support and your certificate's algorithm.</li>
+    </ul>
+    <p>This covers your public endpoint only. To scan your code, internal services and SSH:</p>
+    <pre>npx pqready scan .
+npx pqready ssh bastion.yourapp.com</pre>
+  </section>
+
+  <section class="card pro" id="pro" hidden>
+    <h2>Selling to enterprise or government?</h2>
+    <p>After Executive Order 14412, security questionnaires now ask for your post-quantum plan. The <strong>PQC Compliance Pack</strong> turns a pqready scan into a CBOM, a readiness statement and ready-to-paste questionnaire answers.</p>
+    <a id="pro-link" href="#">Get the pack →</a>
+  </section>
+
+  <footer>Open source. We don't store the domains you check beyond a 10-minute cache.</footer>
+</main>
+<script>
+  // Set this to your checkout page (Gumroad, Lemon Squeezy, Stripe Payment Link) to show the upsell.
+  const CHECKOUT_URL = '';
+  if (CHECKOUT_URL) { document.getElementById('pro').hidden = false; document.getElementById('pro-link').href = CHECKOUT_URL; }
+
+  const FIX = {
+    A: ['You’re covered on this endpoint.', 'Run <code>npx pqready scan .</code> to check other legs: origin servers, internal services and app-level crypto.'],
+    B: ['Prefer the hybrid group.', 'Your server supports X25519MLKEM768 but picks a classical group first. Put <code>X25519MLKEM768</code> first in your TLS group list.'],
+    C: ['Enable hybrid post-quantum key exchange.', 'Upgrade whatever terminates TLS: nginx on OpenSSL 3.5+, Caddy 2.10+, Go 1.24+, Node 24+, an AWS load balancer with a <code>PQ</code> policy, or put Cloudflare in front. Then re-check.'],
+    D: ['Turn on TLS 1.3 first.', 'Post-quantum key exchange only exists in TLS 1.3. Enable it, then follow the steps for grade C.'],
+    F: ['We couldn’t connect.', 'Check the domain is public and serves HTTPS on port 443.'],
+  };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  async function run(host) {
+    $('go').disabled = true; $('go').textContent = 'Checking…';
+    $('out').innerHTML = '';
+    try {
+      const r = await fetch('/api/check?host=' + encodeURIComponent(host));
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Check failed');
+      const [h, p] = FIX[d.grade] || ['', ''];
+      const badgeUrl = location.origin + '/badge/' + encodeURIComponent(d.host) + '.svg';
+      $('out').innerHTML = `
+        <div class="card">
+          <div class="grade"><div class="letter g-${esc(d.grade)}">${esc(d.grade)}</div>
+            <div><h2>${esc(d.host)}</h2><p>${esc(d.summary || d.error)}</p></div></div>
+          <dl>
+            ${d.negotiated ? `<dt>Negotiated</dt><dd>${esc(d.negotiated.protocol)} · ${esc(d.negotiated.group)}</dd>` : ''}
+            <dt>Post-quantum</dt><dd>${d.pqKex?.supported ? 'Supported (' + esc(d.pqKex.group) + ')' : 'Not supported'}</dd>
+            <dt>TLS 1.3</dt><dd>${d.tls13 ? 'Yes' : 'No'}</dd>
+            ${d.cert ? `<dt>Certificate</dt><dd>${esc(d.cert.keyType?.toUpperCase())} ${esc(d.cert.keyDetail || '')} · ${esc(d.cert.issuer)}</dd>` : ''}
+          </dl>
+          <div class="fix"><h3>${h}</h3><p>${p}</p>
+            ${d.grade === 'A' ? `<h3>Show it off</h3><p>Add this badge to your README or security page:</p><pre>${esc(`[![post-quantum](${badgeUrl})](${location.origin})`)}</pre>` : ''}
+          </div>
+        </div>`;
+      history.replaceState(null, '', '?host=' + encodeURIComponent(d.host));
+    } catch (e) {
+      $('out').innerHTML = `<div class="card err">${esc(e.message)}</div>`;
+    } finally {
+      $('go').disabled = false; $('go').textContent = 'Check';
+    }
+  }
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); run($('host').value.trim()); });
+  const q = new URLSearchParams(location.search).get('host');
+  if (q) { $('host').value = q; run(q); }
+</script>
+</body>
+</html>
