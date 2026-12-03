@@ -15,6 +15,13 @@
     "quantum-safe"
   ],
   "homepage": "https://dibbeshwor.com.np/pqready",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dibbeshwor/post-quantum-security.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dibbeshwor/post-quantum-security/issues"
+  },
   "author": "Dibbeshwor Acharya (https://dibbeshwor.com.np)",
   "license": "MIT",
   "type": "module",

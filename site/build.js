@@ -19,6 +19,7 @@ const ORIGIN = SITE.origin;
 const BASE = SITE.base;
 const url = (p) => ORIGIN + p;
 const guidePath = (t) => `${BASE}/guides/${t}`;
+const REPO = 'https://github.com/dibbeshwor/post-quantum-security';
 const OG = { src: `${BASE}/og.png`, w: 1200, h: 630, alt: 'pqready: is your website quantum-safe? Free post-quantum TLS checker' };
 const ALL_TOPICS = GUIDE_GROUPS.flatMap(([, ts]) => ts);
 const shortTitle = (t) => guides[t].title.split(':')[0].replace(/\s*\(.*\)$/, '');
@@ -97,6 +98,7 @@ ${ld(graph)}
     <a href="${BASE}/guides">Guides</a>
     <a class="hide-sm" href="${BASE}#cli">CLI</a>
     <a class="hide-sm" href="${BASE}#faq">FAQ</a>
+    <a href="${REPO}" rel="noopener">GitHub</a>
   </nav>
 </div></header>`;
 }
@@ -105,7 +107,7 @@ function footer() {
   return `<footer><div class="wrap">
   <div><a class="brand" href="${BASE}">${MARK}pqready</a></div>
   <div>
-    <p>Free and open source. Built by <a href="/" rel="author">${esc(SITE.author.name)}</a>, an AI engineer in Kathmandu.</p>
+    <p>Free and <a href="${REPO}" rel="noopener">open source on GitHub</a> (MIT). Built by <a href="/" rel="author">${esc(SITE.author.name)}</a>, an AI engineer in Kathmandu.</p>
     <p class="meta">Updated <time datetime="${SITE.updated}">${SITE.updatedHuman}</time> · Not legal advice; verify against the primary sources on each page · <a href="${BASE}/llms-full.txt">llms-full.txt</a> · <a href="${BASE}/sitemap.xml">sitemap</a></p>
     <ul class="links">${ALL_TOPICS.map((t) => `<li><a href="${guidePath(t)}">${esc(shortTitle(t))}</a></li>`).join('')}</ul>
   </div>
@@ -168,6 +170,7 @@ function indexPage() {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       creator: { '@id': `${ORIGIN}/#person` },
+      sameAs: [REPO],
       featureList: [
         'Post-quantum TLS grade (A–F) for any public domain',
         'Detects X25519MLKEM768 hybrid key exchange and TLS 1.3',
@@ -255,7 +258,7 @@ npx pqready ssh bastion.yourapp.com              # SSH key exchange (never logs 
 npx pqready scan . --format md --out PQ-PLAN.md  # a checklist to work through
 npx pqready scan . --format cbom --out cbom.json # CycloneDX 1.6 CBOM
 npx pqready scan . --fail-on high                # fail CI on regressions</code></pre>
-    <p>Covers JavaScript and TypeScript, Python, Go, Java and Kotlin, Ruby, PHP, C#, Rust, nginx, Caddy, sshd, Terraform, CloudFormation, Dockerfiles and CI config. Zero dependencies, Node.js 24+.</p>`)}
+    <p>Covers JavaScript and TypeScript, Python, Go, Java and Kotlin, Ruby, PHP, C#, Rust, nginx, Caddy, sshd, Terraform, CloudFormation, Dockerfiles and CI config. Zero dependencies, Node.js 24+. <a href="${REPO}" rel="noopener">Source on GitHub</a>, MIT licensed.</p>`)}
 
   ${row('vendors', '06', 'For vendors', `
     <h2>Customers are starting to ask about your post-quantum plan</h2>
@@ -374,7 +377,7 @@ function llmsFull() {
   const out = [];
   out.push('# pqready: free post-quantum TLS checker and migration guides');
   out.push('');
-  out.push(`> ${url(BASE)} checks whether a website negotiates hybrid post-quantum key exchange (X25519MLKEM768, ML-KEM / NIST FIPS 203) and gives stack-specific fixes. Built by ${SITE.author.name}. Last updated ${SITE.updated}. Free, no signup. An open-source CLI (\`npx pqready\`) scans codebases and writes a CycloneDX CBOM.`);
+  out.push(`> ${url(BASE)} checks whether a website negotiates hybrid post-quantum key exchange (X25519MLKEM768, ML-KEM / NIST FIPS 203) and gives stack-specific fixes. Built by ${SITE.author.name}. Last updated ${SITE.updated}. Free, no signup. An open-source CLI (\`npx pqready\`) scans codebases and writes a CycloneDX CBOM. Source (MIT): ${REPO}`);
   out.push('');
   out.push('## What to do after the December 2, 2026 ONCD/NSA/CISA joint statement');
   out.push('');
