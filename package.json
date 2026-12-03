@@ -2,6 +2,21 @@
   "name": "pqready",
   "version": "0.1.0",
   "description": "Find quantum-vulnerable cryptography in your SaaS, check your endpoints for post-quantum TLS/SSH, and get a step-by-step migration plan.",
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "x25519mlkem768",
+    "tls",
+    "ssh",
+    "cbom",
+    "cryptography",
+    "security",
+    "quantum-safe"
+  ],
+  "homepage": "https://dibbeshwor.com.np/pqready",
+  "author": "Dibbeshwor Acharya (https://dibbeshwor.com.np)",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "pqready": "bin/pqready.js"
@@ -19,16 +34,5 @@
   },
   "engines": {
     "node": ">=24"
-  },
-  "keywords": [
-    "post-quantum",
-    "pqc",
-    "ml-kem",
-    "ml-dsa",
-    "tls",
-    "cbom",
-    "security",
-    "scanner"
-  ],
-  "license": "MIT"
+  }
 }
